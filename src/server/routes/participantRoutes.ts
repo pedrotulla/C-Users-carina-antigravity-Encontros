@@ -57,24 +57,6 @@ router.post('/', async (req, res) => {
   }
 });
 
-router.get('/:id', async (req, res) => {
-  try {
-    const db = await getDb();
-    const participant = await db.get(
-      'SELECT id, full_name, email, phone, city, ticket_number, ticket_code, payment_status, ticket_status, created_at FROM participants WHERE id = ?',
-      req.params.id
-    );
-    
-    if (!participant) {
-      return res.status(404).json({ error: 'Participante não encontrado' });
-    }
-    
-    res.json(participant);
-  } catch (error) {
-    res.status(500).json({ error: 'Erro ao buscar participante' });
-  }
-});
-
 router.get('/ticket/:code', async (req, res) => {
   try {
     const db = await getDb();
@@ -90,6 +72,24 @@ router.get('/ticket/:code', async (req, res) => {
     res.json(participant);
   } catch (error) {
     res.status(500).json({ error: 'Erro ao buscar ingresso' });
+  }
+});
+
+router.get('/:id', async (req, res) => {
+  try {
+    const db = await getDb();
+    const participant = await db.get(
+      'SELECT id, full_name, email, phone, city, ticket_number, ticket_code, payment_status, ticket_status, created_at FROM participants WHERE id = ?',
+      req.params.id
+    );
+    
+    if (!participant) {
+      return res.status(404).json({ error: 'Participante não encontrado' });
+    }
+    
+    res.json(participant);
+  } catch (error) {
+    res.status(500).json({ error: 'Erro ao buscar participante' });
   }
 });
 

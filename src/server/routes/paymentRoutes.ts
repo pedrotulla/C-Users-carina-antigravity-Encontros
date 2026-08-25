@@ -4,6 +4,27 @@ import { getDb } from '../db/database';
 
 const router = Router();
 
+// Webhook (PicPay -> Backend)
+router.post('/webhook', async (req, res) => {
+  try {
+    const authHeader = req.headers['authorization'] as string | undefined;
+    await PaymentService.processWebhook(req.body, authHeader);
+    res.status(200).json({ status: 'OK' });
+  } catch (error: any) {
+    res.status(500).json({ error: error.message });
+  }
+});
+
+// DEMO CONFIRM
+router.post('/demo-confirm/:id', async (req, res) => {
+  try {
+    await PaymentService.demoConfirmPayment(req.params.id);
+    res.json({ success: true });
+  } catch (error: any) {
+    res.status(500).json({ error: error.message });
+  }
+});
+
 // Gera o PIX para o participante
 router.post('/:id/pix', async (req, res) => {
   try {
@@ -55,30 +76,6 @@ router.get('/:id/status', async (req, res) => {
     }
 
     res.json({ status: currentStatus });
-  } catch (error: any) {
-    res.status(500).json({ error: error.message });
-  }
-});
-
-// Webhook (PicPay -> Backend)
-router.post('/webhook', async (req, res) => {
-  try {
-    const authHeader = req.headers['authorization'] as string | undefined;
-    await PaymentService.processWebhook(req.body, authHeader);
-    res.status(200).json({ status: 'OK' });
-  } catch (error: any) {
-    res.status(500).json({ error: error.message });
-  }
-});
-
-// DEMO CONFIRM
-router.post('/demo-confirm/:id', async (req, res) => {
-  // if (process.env.NODE_ENV === 'production') {
-  //   return res.status(403).json({ error: 'Operação não permitida em produção' });
-  // }
-  try {
-    await PaymentService.demoConfirmPayment(req.params.id);
-    res.json({ success: true });
   } catch (error: any) {
     res.status(500).json({ error: error.message });
   }
