@@ -8,7 +8,7 @@ class DbWrapper {
   private isPg: boolean = false;
 
   async initConnection() {
-    const dbUrl = process.env.DATABASE_URL;
+    const dbUrl = process.env.POSTGRES_URL || process.env.DATABASE_URL;
     if (dbUrl && (dbUrl.startsWith('postgres://') || dbUrl.startsWith('postgresql://'))) {
       this.isPg = true;
       this.pgPool = new Pool({
@@ -25,7 +25,7 @@ class DbWrapper {
     } else {
       this.isPg = false;
       if (process.env.VERCEL) {
-        throw new Error('Ambiente Serverless detectado. Você precisa configurar a variável DATABASE_URL (PostgreSQL) na Vercel para o banco de dados funcionar.');
+        throw new Error('Ambiente Serverless detectado. NENHUM BANCO DE DADOS CONECTADO! Vá no painel da Vercel > Storage > Create Database > Postgres. Isso injetará a variável POSTGRES_URL automaticamente e o sistema funcionará.');
       }
       try {
         const sqliteModule = await import('node:sqlite');
