@@ -15,7 +15,13 @@ export function Payment() {
     setLoading(true);
     setError('');
     fetch(`/api/payments/${id}/pix`, { method: 'POST' })
-      .then(res => res.json().then(data => ({ status: res.status, ok: res.ok, data })))
+      .then(res => {
+        const contentType = res.headers.get('content-type');
+        if (contentType && contentType.includes('application/json')) {
+          return res.json().then(data => ({ status: res.status, ok: res.ok, data }));
+        }
+        return res.text().then(text => { throw new Error('Servidor retornou formato inválido'); });
+      })
       .then(({ ok, status, data }) => {
         if (!ok) {
           if (status === 400 && data.error === 'Pagamento já realizado') {
@@ -43,10 +49,13 @@ export function Payment() {
       try {
         const res = await fetch(`/api/payments/${id}/status`);
         if (res.ok) {
-          const data = await res.json();
-          if (data.status === 'PAID') {
-            clearInterval(interval);
-            navigate(`/sucesso/${id}`);
+          const contentType = res.headers.get('content-type');
+          if (contentType && contentType.includes('application/json')) {
+            const data = await res.json();
+            if (data.status === 'PAID') {
+              clearInterval(interval);
+              navigate(`/sucesso/${id}`);
+            }
           }
         }
       } catch (err) {}

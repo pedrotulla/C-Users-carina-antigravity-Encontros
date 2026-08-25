@@ -51,10 +51,17 @@ export function Registration() {
         })
       });
 
-      const data = await res.json();
+      const contentType = res.headers.get('content-type');
+      let data;
+      if (contentType && contentType.includes('application/json')) {
+        data = await res.json();
+      } else {
+        const text = await res.text();
+        throw new Error(`Erro inesperado do servidor (Status ${res.status}). Detalhes: ${text.substring(0, 50)}...`);
+      }
 
       if (!res.ok) {
-        throw new Error(data.error || 'Erro ao realizar inscrição.');
+        throw new Error(data?.error || 'Erro ao realizar inscrição.');
       }
 
       // Navigate to payment page with participant ID

@@ -27,9 +27,16 @@ export function Login() {
           headers: { 'Content-Type': 'application/json' },
           body: JSON.stringify({ email, password })
         });
-        const data = await res.json();
+        
+        let data;
+        const contentType = res.headers.get('content-type');
+        if (contentType && contentType.includes('application/json')) {
+          data = await res.json();
+        } else {
+          throw new Error('Erro inesperado no servidor');
+        }
 
-        if (!res.ok) throw new Error(data.error || 'Erro ao realizar login');
+        if (!res.ok) throw new Error(data?.error || 'Erro ao realizar login');
 
         localStorage.setItem('adminToken', data.token);
         if (data.admin) {
