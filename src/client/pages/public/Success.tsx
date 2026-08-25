@@ -77,7 +77,7 @@ export function Success() {
           <button 
             onClick={handleDownloadPDF}
             disabled={downloading}
-            className="w-full flex items-center justify-center gap-2 bg-[#545743] hover:bg-[#3E4031] text-white py-3.5 rounded-xl font-medium transition-all shadow-sm cursor-pointer disabled:opacity-50"
+            className="w-full flex items-center justify-center gap-2 bg-[#D45C6A] hover:bg-[#C04D5A] text-white py-3.5 rounded-xl font-medium transition-all shadow-sm cursor-pointer disabled:opacity-50"
           >
             {downloadSuccess ? (
               <>

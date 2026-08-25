@@ -1,11 +1,12 @@
 import React, { useEffect, useState } from 'react';
 import { useNavigate, Outlet, Link, useLocation } from 'react-router-dom';
-import { LayoutDashboard, Users, QrCode, LogOut, UserCircle2, Shield } from 'lucide-react';
+import { LayoutDashboard, Users, QrCode, LogOut, Menu, X } from 'lucide-react';
 
 export function Dashboard() {
   const navigate = useNavigate();
   const location = useLocation();
   const [user, setUser] = useState<{ id?: string; name?: string; email?: string; role?: string } | null>(null);
+  const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
 
   useEffect(() => {
     const token = localStorage.getItem('adminToken');
@@ -64,8 +65,95 @@ export function Dashboard() {
 
   return (
     <div className="min-h-screen bg-[#FDF9F3] flex flex-col md:flex-row font-sans text-[#545743]">
-      {/* Sidebar */}
-      <aside className="w-full md:w-64 bg-white border-b md:border-b-0 md:border-r border-[#EBE5D9] flex flex-col">
+      
+      {/* Mobile Top Header */}
+      <div className="md:hidden bg-white border-b border-[#EBE5D9] px-4 py-3.5 flex items-center justify-between sticky top-0 z-30 shadow-xs">
+        <div>
+          <h2 className="text-lg font-serif font-bold text-[#545743]">Painel Comercial</h2>
+          <p className="text-[11px] text-[#8C7A6B]">Gestão & Credenciamento</p>
+        </div>
+        <button
+          onClick={() => setMobileMenuOpen(!mobileMenuOpen)}
+          className="p-2.5 rounded-xl bg-[#FDF9F3] border border-[#EBE5D9] text-[#545743] hover:bg-stone-100 transition-colors"
+          aria-label="Abrir Menu"
+        >
+          {mobileMenuOpen ? <X className="w-5 h-5" /> : <Menu className="w-5 h-5" />}
+        </button>
+      </div>
+
+      {/* Mobile Dropdown Menu Overlay */}
+      {mobileMenuOpen && (
+        <div className="md:hidden fixed inset-0 z-40 bg-black/40 backdrop-blur-xs flex flex-col justify-end">
+          <div className="bg-white rounded-t-3xl border-t border-[#EBE5D9] p-6 space-y-4 max-h-[85vh] overflow-y-auto shadow-2xl animate-in slide-in-from-bottom duration-200">
+            <div className="flex items-center justify-between pb-2 border-b border-[#EBE5D9]">
+              <h3 className="font-serif font-bold text-base text-[#545743]">Menu do Painel</h3>
+              <button 
+                onClick={() => setMobileMenuOpen(false)}
+                className="p-2 text-[#8C7A6B] hover:text-[#545743]"
+              >
+                <X className="w-5 h-5" />
+              </button>
+            </div>
+
+            {user && (
+              <div className="p-3 bg-[#FDF9F3] rounded-2xl border border-[#EBE5D9]">
+                <div className="flex items-center gap-3">
+                  <div className="w-10 h-10 rounded-full bg-[#545743] text-white flex items-center justify-center text-xs font-bold shrink-0">
+                    {user.name ? user.name.slice(0, 2).toUpperCase() : 'AD'}
+                  </div>
+                  <div className="min-w-0 flex-1">
+                    <p className="text-xs font-semibold text-[#545743] truncate">{user.name || 'Assessor'}</p>
+                    <p className="text-[11px] text-[#8C7A6B] truncate">{user.email}</p>
+                  </div>
+                </div>
+                <div className="mt-2.5 flex items-center gap-1">
+                  <span className={`text-[10px] font-semibold px-2.5 py-0.5 rounded-full ${roleInfo.bg}`}>
+                    {roleInfo.label}
+                  </span>
+                </div>
+              </div>
+            )}
+
+            <nav className="space-y-2 py-2">
+              {navItems.map((item) => {
+                const Icon = item.icon;
+                const isActive = location.pathname === item.path || (item.path !== '/admin' && location.pathname.startsWith(item.path));
+                return (
+                  <Link 
+                    key={item.path}
+                    to={item.path}
+                    onClick={() => setMobileMenuOpen(false)}
+                    className={`flex items-center gap-3 px-4 py-3 rounded-xl transition-colors ${
+                      isActive 
+                        ? 'bg-[#545743] text-white font-semibold' 
+                        : 'text-[#8C7A6B] hover:bg-[#FDF9F3] hover:text-[#545743]'
+                    }`}
+                  >
+                    <Icon className="w-5 h-5" />
+                    <span className="text-sm">{item.label}</span>
+                  </Link>
+                );
+              })}
+            </nav>
+
+            <div className="pt-2 border-t border-[#EBE5D9]">
+              <button 
+                onClick={() => {
+                  setMobileMenuOpen(false);
+                  handleLogout();
+                }}
+                className="flex items-center gap-3 px-4 py-3 w-full text-left text-red-600 hover:bg-red-50 rounded-xl transition-colors text-sm font-medium"
+              >
+                <LogOut className="w-4 h-4" />
+                <span>Sair da Conta</span>
+              </button>
+            </div>
+          </div>
+        </div>
+      )}
+
+      {/* Desktop Sidebar */}
+      <aside className="hidden md:flex w-64 bg-white border-r border-[#EBE5D9] flex-col shrink-0">
         <div className="p-6 pb-4">
           <h2 className="text-xl font-serif font-bold text-[#545743]">Painel Comercial</h2>
           <p className="text-xs text-[#8C7A6B]">Gestão & Credenciamento</p>
@@ -91,7 +179,7 @@ export function Dashboard() {
           </div>
         )}
         
-        <nav className="flex-1 px-4 space-y-2 mb-6 md:mb-0 overflow-x-auto md:overflow-x-visible flex md:block">
+        <nav className="flex-1 px-4 space-y-2 mb-6">
           {navItems.map((item) => {
             const Icon = item.icon;
             const isActive = location.pathname === item.path || (item.path !== '/admin' && location.pathname.startsWith(item.path));
@@ -99,14 +187,14 @@ export function Dashboard() {
               <Link 
                 key={item.path}
                 to={item.path}
-                className={`flex items-center gap-3 px-4 py-3 rounded-xl transition-colors shrink-0 md:shrink-auto ${
+                className={`flex items-center gap-3 px-4 py-3 rounded-xl transition-colors ${
                   isActive 
                     ? 'bg-[#545743] text-white' 
                     : 'text-[#8C7A6B] hover:bg-[#FDF9F3] hover:text-[#545743]'
                 }`}
               >
                 <Icon className="w-5 h-5" />
-                <span className="font-medium">{item.label}</span>
+                <span className="font-medium text-sm">{item.label}</span>
               </Link>
             );
           })}
@@ -124,7 +212,7 @@ export function Dashboard() {
       </aside>
 
       {/* Main Content */}
-      <main className="flex-1 p-6 md:p-8 overflow-y-auto">
+      <main className="flex-1 p-4 sm:p-6 md:p-8 overflow-y-auto">
         <div className="max-w-5xl mx-auto">
           <Outlet />
         </div>

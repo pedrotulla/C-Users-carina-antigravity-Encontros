@@ -106,7 +106,7 @@ export function Ticket() {
           <button 
             onClick={handleDownloadPDF}
             disabled={downloading}
-            className="flex items-center gap-2 bg-[#545743] hover:bg-[#3E4031] text-white px-5 py-2.5 rounded-xl font-medium transition-all text-sm shadow-sm cursor-pointer disabled:opacity-50"
+            className="flex items-center gap-2 bg-[#D45C6A] hover:bg-[#C04D5A] text-white px-5 py-2.5 rounded-xl font-medium transition-all text-sm shadow-sm cursor-pointer disabled:opacity-50"
           >
             {downloadSuccess ? (
               <>

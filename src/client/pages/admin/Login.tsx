@@ -198,7 +198,7 @@ export function Login() {
           <button 
             type="submit"
             disabled={loading}
-            className="w-full bg-[#545743] hover:bg-[#3D4030] text-white py-3 rounded-xl font-medium transition-all shadow-sm flex items-center justify-center gap-2 cursor-pointer disabled:opacity-50"
+            className="w-full bg-[#D45C6A] hover:bg-[#C04D5A] text-white py-3 rounded-xl font-medium transition-all shadow-sm flex items-center justify-center gap-2 cursor-pointer disabled:opacity-50"
           >
             {loading ? (
               <span>Processando...</span>

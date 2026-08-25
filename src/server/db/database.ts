@@ -195,4 +195,20 @@ async function initDb(db: DbWrapper) {
   } catch (err) {
     // Column might already exist, ignore
   }
+
+  try {
+    // Auto-seed default admin se tabela estiver vazia
+    const existingAdmin = await db.get('SELECT id FROM admins LIMIT 1');
+    if (!existingAdmin) {
+      const bcrypt = await import('bcryptjs');
+      const hash = await bcrypt.default.hash('admin123', 10);
+      await db.run(
+        'INSERT INTO admins (id, name, email, password_hash, role) VALUES (?, ?, ?, ?, ?)',
+        ['admin-master-001', 'Admin Principal', 'admin@evento.com', hash, 'SUPER_ADMIN']
+      );
+      console.log('Admin padrão criado com sucesso: admin@evento.com / admin123');
+    }
+  } catch (seedErr) {
+    console.warn('Aviso ao verificar/criar admin inicial:', seedErr);
+  }
 }

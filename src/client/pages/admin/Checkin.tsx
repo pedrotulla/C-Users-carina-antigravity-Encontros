@@ -395,7 +395,7 @@ export function Checkin() {
                         <p className="text-sm font-medium mb-4 max-w-xs">{cameraError}</p>
                         <button
                           onClick={() => startScanner()}
-                          className="px-5 py-2 rounded-xl bg-[#545743] hover:bg-[#3E4031] text-white text-xs font-medium transition-colors cursor-pointer"
+                          className="px-5 py-2 rounded-xl bg-[#D45C6A] hover:bg-[#C04D5A] text-white text-xs font-medium transition-colors cursor-pointer"
                         >
                           Tentar Novamente
                         </button>
@@ -488,7 +488,7 @@ export function Checkin() {
                 </p>
                 <button
                   type="button"
-                  className="px-5 py-2 rounded-xl bg-[#545743] text-white text-xs font-medium shadow-sm hover:bg-[#3E4031] transition-colors"
+                  className="px-5 py-2 rounded-xl bg-[#D45C6A] text-white text-xs font-medium shadow-sm hover:bg-[#C04D5A] transition-colors"
                 >
                   Procurar Imagem no Dispositivo
                 </button>
@@ -521,7 +521,7 @@ export function Checkin() {
                 <button
                   type="submit"
                   disabled={status === 'loading' || !manualCode.trim()}
-                  className="bg-[#545743] hover:bg-[#3E4031] text-white px-6 py-3 rounded-xl font-medium transition-colors text-sm cursor-pointer disabled:opacity-50"
+                  className="bg-[#D45C6A] hover:bg-[#C04D5A] text-white px-6 py-3 rounded-xl font-medium transition-colors text-sm cursor-pointer disabled:opacity-50"
                 >
                   Validar
                 </button>
@@ -622,7 +622,7 @@ export function Checkin() {
 
                 <button
                   onClick={handleResetStatus}
-                  className="w-full py-2.5 rounded-xl bg-[#545743] text-white text-xs font-medium hover:bg-[#3E4031] transition-colors cursor-pointer"
+                  className="w-full py-2.5 rounded-xl bg-[#D45C6A] text-white text-xs font-medium hover:bg-[#C04D5A] transition-colors cursor-pointer"
                 >
                   Tentar Outro Ingresso
                 </button>
@@ -649,7 +649,7 @@ export function Checkin() {
 
                 <button
                   onClick={handleResetStatus}
-                  className="w-full py-2.5 rounded-xl bg-[#545743] text-white text-xs font-medium hover:bg-[#3E4031] transition-colors cursor-pointer"
+                  className="w-full py-2.5 rounded-xl bg-[#D45C6A] text-white text-xs font-medium hover:bg-[#C04D5A] transition-colors cursor-pointer"
                 >
                   Escanear Novamente
                 </button>

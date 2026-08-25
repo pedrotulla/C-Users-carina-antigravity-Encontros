@@ -18,10 +18,10 @@ router.post('/:id/pix', async (req, res) => {
       return res.status(400).json({ error: 'Pagamento já realizado' });
     }
 
-    // Valor fixo de R$ 45.00 conforme landing page
+    // Valor fixo de R$ 50.00 conforme landing page
     const pixData = await PaymentService.createPixPayment(
       id,
-      45.00,
+      50.00,
       participant.email,
       participant.full_name,
       participant.phone
