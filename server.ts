@@ -2,35 +2,36 @@ import express from 'express';
 import path from 'path';
 import cors from 'cors';
 import { createServer as createViteServer } from 'vite';
+
 import authRoutes from './src/server/routes/authRoutes';
 import participantRoutes from './src/server/routes/participantRoutes';
 import paymentRoutes from './src/server/routes/paymentRoutes';
 import adminRoutes from './src/server/routes/adminRoutes';
 
-async function startServer() {
-  const app = express();
-  const PORT = 3000;
+export const app = express();
+const PORT = process.env.PORT || 3000;
 
-  app.use(cors());
-  app.use(express.json());
+app.use(cors());
+app.use(express.json());
 
-  // API Routes
-  app.use('/api/admin', authRoutes);
-  app.use('/api/admin-data', adminRoutes);
-  app.use('/api/participants', participantRoutes);
-  app.use('/api/payments', paymentRoutes);
-  
-  app.get('/api/health', (req, res) => {
-    res.json({ status: 'ok', message: 'Sistema de Eventos Online - V1' });
-  });
+// API Routes
+app.use('/api/admin', authRoutes);
+app.use('/api/admin-data', adminRoutes);
+app.use('/api/participants', participantRoutes);
+app.use('/api/payments', paymentRoutes);
 
-  // Garante que rotas da API não encontradas retornem JSON (e não HTML do front-end)
-  app.all('/api/*', (req, res) => {
-    res.status(404).json({ error: 'Endpoint da API não encontrado' });
-  });
+app.get('/api/health', (req, res) => {
+  res.json({ status: 'ok', message: 'Sistema de Eventos Online - V1' });
+});
 
-  // Vite middleware for development
-  if (process.env.NODE_ENV !== 'production') {
+// Garante que rotas da API não encontradas retornem JSON (e não HTML do front-end)
+app.all('/api/*', (req, res) => {
+  res.status(404).json({ error: 'Endpoint da API não encontrado' });
+});
+
+// Setup Vite & Static Files
+async function setupApp() {
+  if (process.env.NODE_ENV !== 'production' && !process.env.VERCEL) {
     const vite = await createViteServer({
       server: { middlewareMode: true },
       appType: 'spa',
@@ -53,10 +54,18 @@ async function startServer() {
       res.status(err.status || 500).send('Erro interno no servidor');
     }
   });
-
-  app.listen(PORT, '0.0.0.0', () => {
-    console.log(`Server running on http://localhost:${PORT}`);
-  });
 }
 
-startServer();
+// Start server Se não for ambiente serverless
+if (process.env.NODE_ENV !== 'test' && !process.env.VERCEL) {
+  setupApp().then(() => {
+    app.listen(PORT, '0.0.0.0', () => {
+      console.log(`Server running on http://localhost:${PORT}`);
+    });
+  });
+} else {
+  // Para Vercel (onde o setup de Vite não é estritamente necessário para rotas API)
+  setupApp();
+}
+
+export default app;
