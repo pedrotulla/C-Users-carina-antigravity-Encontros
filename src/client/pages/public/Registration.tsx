@@ -105,8 +105,9 @@ export function Registration() {
           <form onSubmit={handleSubmit} className="space-y-6">
             
             <div>
-              <label className="block text-sm font-medium text-[#545743] mb-2">Nome completo</label>
+              <label htmlFor="full_name" className="block text-sm font-medium text-[#545743] mb-2">Nome completo</label>
               <input 
+                id="full_name"
                 type="text" 
                 required
                 value={formData.full_name}
@@ -117,8 +118,9 @@ export function Registration() {
             </div>
 
             <div>
-              <label className="block text-sm font-medium text-[#545743] mb-2">E-mail</label>
+              <label htmlFor="email" className="block text-sm font-medium text-[#545743] mb-2">E-mail</label>
               <input 
+                id="email"
                 type="email" 
                 required
                 value={formData.email}
@@ -130,8 +132,9 @@ export function Registration() {
 
             <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
               <div>
-                <label className="block text-sm font-medium text-[#545743] mb-2">WhatsApp</label>
+                <label htmlFor="phone" className="block text-sm font-medium text-[#545743] mb-2">WhatsApp</label>
                 <input 
+                  id="phone"
                   type="text" 
                   required
                   value={formData.phone}
@@ -140,10 +143,10 @@ export function Registration() {
                   className="w-full px-4 py-3 bg-white border border-[#EBE5D9] rounded-xl focus:outline-none focus:ring-2 focus:ring-[#D45C6A] transition-all"
                 />
               </div>
-
               <div>
-                <label className="block text-sm font-medium text-[#545743] mb-2">Cidade</label>
+                <label htmlFor="city" className="block text-sm font-medium text-[#545743] mb-2">Cidade</label>
                 <input 
+                  id="city"
                   type="text" 
                   required
                   value={formData.city}

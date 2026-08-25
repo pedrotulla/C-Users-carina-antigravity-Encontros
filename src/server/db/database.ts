@@ -13,11 +13,20 @@ class DbWrapper {
       this.isPg = true;
       this.pgPool = new Pool({
         connectionString: dbUrl,
-        ssl: process.env.NODE_ENV === 'production' ? { rejectUnauthorized: false } : undefined
+        ssl: process.env.NODE_ENV === 'production' ? { rejectUnauthorized: false } : undefined,
+        connectionTimeoutMillis: 5000,
+        idleTimeoutMillis: 10000,
+        queryTimeout: 10000
+      });
+      this.pgPool.on('error', (err) => {
+        console.error('Erro inesperado no pool do PostgreSQL:', err);
       });
       console.log('Conectado ao PostgreSQL/Supabase');
     } else {
       this.isPg = false;
+      if (process.env.VERCEL) {
+        throw new Error('Ambiente Serverless detectado. Você precisa configurar a variável DATABASE_URL (PostgreSQL) na Vercel para o banco de dados funcionar.');
+      }
       try {
         const sqliteModule = await import('node:sqlite');
         this.sqliteDb = new sqliteModule.DatabaseSync(path.join(process.cwd(), 'database.sqlite'));

@@ -63,9 +63,6 @@ if (process.env.NODE_ENV !== 'test' && !process.env.VERCEL) {
       console.log(`Server running on http://localhost:${PORT}`);
     });
   });
-} else {
-  // Para Vercel (onde o setup de Vite não é estritamente necessário para rotas API)
-  setupApp();
 }
 
 export default app;
