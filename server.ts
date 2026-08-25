@@ -1,7 +1,6 @@
 import express from 'express';
 import path from 'path';
 import cors from 'cors';
-import { createServer as createViteServer } from 'vite';
 
 import authRoutes from './src/server/routes/authRoutes';
 import participantRoutes from './src/server/routes/participantRoutes';
@@ -32,6 +31,7 @@ app.all('/api/*', (req, res) => {
 // Setup Vite & Static Files
 async function setupApp() {
   if (process.env.NODE_ENV !== 'production' && !process.env.VERCEL) {
+    const { createServer: createViteServer } = await import('vite');
     const vite = await createViteServer({
       server: { middlewareMode: true },
       appType: 'spa',

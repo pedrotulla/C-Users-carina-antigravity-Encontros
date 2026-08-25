@@ -1,14 +1,13 @@
 import path from 'path';
-import { DatabaseSync } from 'node:sqlite';
 import { Pool } from 'pg';
 import { getSupabase } from './supabase';
 
 class DbWrapper {
-  private sqliteDb?: DatabaseSync;
+  private sqliteDb?: any;
   private pgPool?: Pool;
-  private isPg: boolean;
+  private isPg: boolean = false;
 
-  constructor() {
+  async initConnection() {
     const dbUrl = process.env.DATABASE_URL;
     if (dbUrl && (dbUrl.startsWith('postgres://') || dbUrl.startsWith('postgresql://'))) {
       this.isPg = true;
@@ -19,8 +18,14 @@ class DbWrapper {
       console.log('Conectado ao PostgreSQL/Supabase');
     } else {
       this.isPg = false;
-      this.sqliteDb = new DatabaseSync(path.join(process.cwd(), 'database.sqlite'));
-      console.log('Conectado ao SQLite local');
+      try {
+        const sqliteModule = await import('node:sqlite');
+        this.sqliteDb = new sqliteModule.DatabaseSync(path.join(process.cwd(), 'database.sqlite'));
+        console.log('Conectado ao SQLite local');
+      } catch (e: any) {
+        console.error('Erro ao carregar node:sqlite (Requer Node 22+).', e.message);
+        throw e;
+      }
     }
   }
 
@@ -147,6 +152,7 @@ export async function getDb(): Promise<DbWrapper> {
   if (dbInstance) return dbInstance;
   
   dbInstance = new DbWrapper();
+  await dbInstance.initConnection();
   await initDb(dbInstance);
   return dbInstance;
 }
