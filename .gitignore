@@ -1,0 +1,15 @@
+node_modules/
+build/
+dist/
+coverage/
+.DS_Store
+*.log
+logs.txt
+.env*
+!.env.example
+*.sqlite*
+.vercel
+.antigravity/
+test-*.*
+untitled.tsx
+
